@@ -1,0 +1,95 @@
+# Accept paragraph and password
+para = input("Enter a paragraph: ")
+password = input("Enter a password: ")
+
+# 1. Word and sentence count
+words = para.split()
+sentences = para.count('.') + para.count('!') + para.count('?')
+
+print("\n--- PARAGRAPH REPORT ---")
+print("Word Count:", len(words))
+print("Sentence Count:", sentences)
+print("Character Count:", len(para))
+
+# 2. Character breakdown
+upper = lower = digit = special = space = 0
+
+for ch in para:
+    if ch.isupper():
+        upper += 1
+    elif ch.islower():
+        lower += 1
+    elif ch.isdigit():
+        digit += 1
+    elif ch.isspace():
+        space += 1
+    else:
+        special += 1
+
+print("\n--- CHARACTER BREAKDOWN ---")
+print("Uppercase:", upper)
+print("Lowercase:", lower)
+print("Digits:", digit)
+print("Special Symbols:", special)
+print("Spaces:", space)
+
+# 3. Palindrome words
+print("\nPalindrome Words:")
+for word in words:
+    w = word.strip(".,!?;:").lower()
+    if len(w) > 1 and w == w[::-1]:
+        print(w)
+
+# 4. Reverse each word
+print("\nReversed Words:")
+for word in words:
+    print(word[::-1], end=" ")
+
+# 5. Masked preview
+print("\n\n--- MASKED PREVIEW ---")
+print("Original:", para[:20] + "...")
+print("Masked:", "*" * min(len(para), 20) + "...")
+
+# 6. Password security check
+print("\n--- PASSWORD SECURITY ---")
+
+score = 0
+
+if len(password) >= 10:
+    print("Length: PASS")
+    score += 1
+else:
+    print("Length: FAIL")
+
+if any(ch.isupper() for ch in password) and any(ch.islower() for ch in password):
+    print("Mixed Case: PASS")
+    score += 1
+else:
+    print("Mixed Case: FAIL")
+
+if any(ch.isdigit() for ch in password):
+    print("Digit: PASS")
+    score += 1
+else:
+    print("Digit: FAIL")
+
+if any(not ch.isalnum() and not ch.isspace() for ch in password):
+    print("Symbol: PASS")
+    score += 1
+else:
+    print("Symbol: FAIL")
+
+if not any(ch.isspace() for ch in password):
+    print("No Spaces: PASS")
+    score += 1
+else:
+    print("No Spaces: FAIL")
+
+print("\nPassword Strength:", score, "/ 5")
+
+if score == 5:
+    print("Strong Password")
+elif score >= 3:
+    print("Medium Password")
+else:
+    print("Weak Password")
