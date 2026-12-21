@@ -1,0 +1,140 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Create student dataset
+data = {
+    'Student': [
+        'Amit', 'Rahul', 'Priya', 'Neha', 'Ravi',
+        'Anjali', 'Sumit', 'Pooja', 'Karan', 'Sneha',
+        'Arjun', 'Riya', 'Vikas', 'Simran', 'Aman',
+        'Kavya', 'Rohit', 'Nisha', 'Varun', 'Meena'
+    ],
+
+    'Python': [80, 70, 90, 60, 85, 75, 55, 95, 65, 88,
+               72, 81, 50, 92, 78, 67, 84, 58, 89, 76],
+
+    'Java': [75, 65, 85, 55, 80, 70, 50, 90, 60, 82,
+             68, 78, 45, 88, 74, 62, 80, 52, 85, 72],
+
+    'Maths': [85, 75, 95, 65, 80, 78, 60, 92, 70, 86,
+              74, 83, 55, 90, 76, 69, 88, 58, 91, 79],
+
+    'English': [70, 80, 75, 60, 85, 72, 55, 88, 65, 90,
+                78, 82, 50, 86, 74, 68, 80, 57, 89, 76],
+
+    'Science': [82, 68, 90, 58, 78, 75, 52, 94, 63, 85,
+                70, 80, 48, 91, 77, 65, 83, 55, 87, 73]
+}
+
+df = pd.DataFrame(data)
+
+print("Student Dataset:")
+print(df)
+
+# Calculate subject averages
+subjects = ['Python', 'Java', 'Maths', 'English', 'Science']
+
+subject_avg = df[subjects].mean()
+
+print("\nSubject Averages:")
+print(subject_avg)
+
+# Calculate total marks
+df['Total'] = df[subjects].sum(axis=1)
+
+# Calculate percentage
+df['Percentage'] = df['Total'] / 5
+
+# Assign grades
+def calculate_grade(p):
+    if p >= 90:
+        return 'A'
+    elif p >= 75:
+        return 'B'
+    elif p >= 60:
+        return 'C'
+    elif p >= 40:
+        return 'D'
+    else:
+        return 'F'
+
+df['Grade'] = df['Percentage'].apply(calculate_grade)
+
+print("\nStudent Results:")
+print(df)
+
+# Calculate grade distribution
+grade_count = df['Grade'].value_counts().reindex(
+    ['A', 'B', 'C', 'D', 'F'], fill_value=0
+)
+
+print("\nGrade Distribution:")
+print(grade_count)
+
+# --------------------------------
+# 1. BAR CHART
+# --------------------------------
+
+plt.figure(figsize=(9, 6))
+
+bars = plt.bar(
+    subjects,
+    subject_avg,
+    label='Average Marks'
+)
+
+plt.bar_label(bars, fmt='%.1f')
+
+plt.title('Average Marks per Subject')
+plt.xlabel('Subjects')
+plt.ylabel('Average Marks')
+
+plt.grid(axis='y')
+plt.legend()
+
+plt.savefig('student_bar_chart.png', dpi=300)
+plt.show()
+
+# --------------------------------
+# 2. PIE CHART
+# --------------------------------
+
+plt.figure(figsize=(8, 6))
+
+plt.pie(
+    grade_count,
+    labels=grade_count.index,
+    autopct='%1.1f%%',
+    explode=[0.1, 0, 0, 0, 0],
+    startangle=90
+)
+
+plt.title('Student Grade Distribution')
+
+plt.savefig('student_pie_chart.png', dpi=300)
+plt.show()
+
+# --------------------------------
+# 3. HISTOGRAM
+# --------------------------------
+
+plt.figure(figsize=(9, 6))
+
+plt.hist(
+    df['Percentage'],
+    bins=6,
+    edgecolor='black',
+    label='Student Percentage'
+)
+
+plt.title('Distribution of Overall Percentages')
+plt.xlabel('Percentage')
+plt.ylabel('Number of Students')
+
+plt.grid(axis='y')
+plt.legend()
+
+plt.savefig('student_histogram.png', dpi=300)
+plt.show()
+
+print("\nAll Three Charts Saved Successfully!")
