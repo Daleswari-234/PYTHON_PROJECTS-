@@ -1,0 +1,78 @@
+import math
+
+history = []
+
+while True:
+    print("\n--- SCIENTIFIC CALCULATOR ---")
+    print("1. Addition")
+    print("2. Subtraction")
+    print("3. Multiplication")
+    print("4. Division")
+    print("5. Power")
+    print("6. Square Root")
+    print("7. Logarithm")
+    print("8. Sine")
+    print("9. Show History")
+    print("10. Exit")
+
+    try:
+        ch = int(input("Enter choice: "))
+
+        if ch == 10:
+            print("Calculator Closed!")
+            break
+
+        if ch == 9:
+            print("History:", history)
+            continue
+
+        if ch in [1, 2, 3, 4, 5]:
+            a = float(input("Enter first number: "))
+            b = float(input("Enter second number: "))
+
+            if ch == 1:
+                result = a + b
+            elif ch == 2:
+                result = a - b
+            elif ch == 3:
+                result = a * b
+            elif ch == 4:
+                result = a / b
+            elif ch == 5:
+                result = math.pow(a, b)
+
+        elif ch == 6:
+            a = float(input("Enter number: "))
+            result = math.sqrt(a)
+
+        elif ch == 7:
+            a = float(input("Enter number: "))
+            result = math.log(a)
+
+        elif ch == 8:
+            a = float(input("Enter angle in degrees: "))
+            result = math.sin(math.radians(a))
+
+        else:
+            print("Invalid choice!")
+            continue
+
+    except ZeroDivisionError:
+        print("Error: Cannot divide by zero!")
+
+    except ValueError:
+        print("Error: Enter a valid number!")
+
+    except OverflowError:
+        print("Error: Number is too large!")
+
+    except Exception as e:
+        print("Error:", e)
+
+    else:
+        print("Result:", result)
+        history.append(result)
+        print("Calculation successful!")
+
+    finally:
+        print("Audit Status: Operation completed.")
