@@ -1,0 +1,79 @@
+from collections import Counter
+from datetime import datetime
+
+# Step 1: Create server log file
+logs = [
+    "2026-12-21 09:00 INFO Server started",
+    "2026-12-21 09:01 INFO User logged in",
+    "2026-12-21 09:02 WARNING High memory usage",
+    "2026-12-21 09:03 ERROR Database connection failed",
+    "2026-12-21 09:04 INFO Request received",
+    "2026-12-21 09:05 INFO Server running",
+    "2026-12-21 09:06 WARNING Slow network detected",
+    "2026-12-21 09:07 ERROR File not found",
+    "2026-12-21 09:08 INFO User logged out",
+    "2026-12-21 09:09 INFO Request completed",
+    "2026-12-21 09:10 ERROR Login failed",
+    "2026-12-21 09:11 INFO Server running",
+    "2026-12-21 09:12 WARNING CPU usage high",
+    "2026-12-21 09:13 INFO New user registered",
+    "2026-12-21 09:14 ERROR Network error",
+    "2026-12-21 09:15 INFO Request received",
+    "2026-12-21 09:16 INFO Server running",
+    "2026-12-21 09:17 WARNING Disk space low",
+    "2026-12-21 09:18 ERROR Database error",
+    "2026-12-21 09:19 INFO Server stopped"
+]
+
+with open("server.log", "w") as f:
+    f.write("\n".join(logs))
+
+# Step 2: Read and analyze log file
+with open("server.log", "r") as f:
+    lines = f.readlines()
+
+total_lines = len(lines)
+total_words = 0
+total_chars = 0
+severity = {"INFO": 0, "WARNING": 0, "ERROR": 0}
+words = []
+
+for line in lines:
+    total_words += len(line.split())
+    total_chars += len(line)
+
+    for level in severity:
+        if level in line:
+            severity[level] += 1
+
+    for word in line.split():
+        clean = word.lower().strip(".,:")
+        if clean not in severity:
+            words.append(clean)
+
+# Step 3: Find top 5 frequent words
+top_words = Counter(words).most_common(5)
+
+# Step 4: Generate report
+with open("report.txt", "w") as f:
+    f.write("SERVER LOG ANALYSIS REPORT\n")
+    f.write("--------------------------\n")
+    f.write(f"Total Lines: {total_lines}\n")
+    f.write(f"Total Words: {total_words}\n")
+    f.write(f"Total Characters: {total_chars}\n")
+
+    f.write("\nSeverity Count:\n")
+    for key, value in severity.items():
+        f.write(f"{key}: {value}\n")
+
+    f.write("\nTop 5 Frequent Words:\n")
+    for word, count in top_words:
+        f.write(f"{word}: {count}\n")
+
+# Step 5: Append execution timestamp
+with open("audit.txt", "a") as f:
+    f.write("Executed at: " + str(datetime.now()) + "\n")
+
+print("Log analysis completed!")
+print("Report saved in report.txt")
+print("Timestamp saved in audit.txt")
