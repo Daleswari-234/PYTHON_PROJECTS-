@@ -1,0 +1,121 @@
+import csv
+import json
+import xml.etree.ElementTree as ET
+
+# Step 1: Create CSV file
+students = [
+    ["ID", "Name", "Branch", "Score", "Status"],
+    [1, "Aman", "CSE", 85, "Pass"],
+    [2, "Ravi", "IT", 65, "Pass"],
+    [3, "Priya", "CSE", 90, "Pass"],
+    [4, "Neha", "IT", 45, "Fail"],
+    [5, "Rahul", "ECE", 75, "Pass"],
+    [6, "Pooja", "CSE", 55, "Fail"],
+    [7, "Amit", "ECE", 80, "Pass"],
+    [8, "Sneha", "IT", 95, "Pass"],
+    [9, "Rohit", "ECE", 60, "Pass"],
+    [10, "Kiran", "CSE", 70, "Pass"]
+]
+
+with open("students.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerows(students)
+
+# Step 2: Read CSV file
+records = []
+
+with open("students.csv", "r") as f:
+    reader = csv.DictReader(f)
+
+    for row in reader:
+        row["ID"] = int(row["ID"])
+        row["Score"] = int(row["Score"])
+        records.append(row)
+
+# Step 3: Calculate statistics
+scores = [r["Score"] for r in records]
+
+print("Total Students:", len(records))
+print("Average Score:", sum(scores) / len(scores))
+print("Minimum Score:", min(scores))
+print("Maximum Score:", max(scores))
+
+# Group statistics
+print("\nBranch-wise Count:")
+
+groups = {}
+
+for r in records:
+    branch = r["Branch"]
+
+    if branch not in groups:
+        groups[branch] = []
+
+    groups[branch].append(r["Score"])
+
+for branch, marks in groups.items():
+    print(branch, "Count:", len(marks),
+          "Average:", sum(marks) / len(marks))
+
+# Step 4: Filter students with score >= 60
+filtered = [r for r in records if r["Score"] >= 60]
+
+# Step 5: Export JSON file
+with open("students.json", "w") as f:
+    json.dump(filtered, f, indent=4)
+
+# Step 6: Export XML file
+root = ET.Element("Students")
+
+for r in filtered:
+    student = ET.SubElement(root, "Student")
+
+    for key, value in r.items():
+        ET.SubElement(student, key).text = str(value)
+
+tree = ET.ElementTree(root)
+ET.indent(tree, space="    ")
+tree.write("students.xml", encoding="utf-8", xml_declaration=True)
+
+# Step 7: Generate HTML report
+with open("students.html", "w") as f:
+    f.write("""
+    <html>
+    <head>
+    <title>Student Report</title>
+    <style>
+    table {
+        border-collapse: collapse;
+        width: 70%;
+    }
+    th, td {
+        border: 1px solid black;
+        padding: 10px;
+        text-align: center;
+    }
+    th {
+        background-color: lightblue;
+    }
+    </style>
+    </head>
+    <body>
+    <h2>Student Performance Report</h2>
+    <table>
+    <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Branch</th>
+    <th>Score</th>
+    <th>Status</th>
+    </tr>
+    """)
+
+    for r in filtered:
+        f.write("<tr>")
+        for value in r.values():
+            f.write(f"<td>{value}</td>")
+        f.write("</tr>")
+
+    f.write("</table></body></html>")
+
+print("\nAll files generated successfully!")
