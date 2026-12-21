@@ -1,0 +1,64 @@
+# billing_utils.py
+
+# Display inventory
+def display(inventory):
+    for category, products in inventory.items():
+        print("\n", category)
+        for pid, item in products.items():
+            print(pid, item)
+
+
+# Add product to cart
+def add_cart(inventory, cart, pid, qty):
+    for category, products in inventory.items():
+        if pid in products:
+            item = products[pid]
+
+            if qty > 0 and qty <= item["stock"]:
+                cart.append({
+                    "name": item["name"],
+                    "price": item["price"],
+                    "quantity": qty,
+                    "category": category
+                })
+
+                item["stock"] -= qty
+                print("Product added!")
+            else:
+                print("Invalid quantity or stock!")
+            return
+
+    print("Product not found!")
+
+
+# Calculate subtotal using map and lambda
+def subtotal(cart):
+    return sum(map(
+        lambda x: x["price"] * x["quantity"], cart
+    ))
+
+
+# Filter expensive products
+def expensive(cart):
+    return list(filter(
+        lambda x: x["price"] > 500, cart
+    ))
+
+
+# Recursive function
+def total_quantity(cart, n=0):
+    if n == len(cart):
+        return 0
+
+    return cart[n]["quantity"] + total_quantity(cart, n + 1)
+
+
+# Calculate discount
+def discount(amount):
+    if amount >= 5000:
+        return amount * 0.15
+    elif amount >= 3000:
+        return amount * 0.10
+    elif amount >= 1000:
+        return amount * 0.05
+    return 0
