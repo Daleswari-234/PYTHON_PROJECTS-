@@ -1,0 +1,83 @@
+while True:
+    print("\n--- MAIN MENU ---")
+    print("1. Prime Factors and Prime Check")
+    print("2. Armstrong and Palindrome")
+    print("3. GCD and LCM")
+    print("4. Numeric Pyramid")
+    print("5. Future Option")
+    print("6. Exit")
+
+    try:
+        ch = int(input("Enter your choice: "))
+    except ValueError:
+        print("Invalid input! Enter a number.")
+        continue
+
+    if ch == 1:
+        n = int(input("Enter a number: "))
+
+        if n > 1:
+            print("Prime factors:")
+            for i in range(2, n + 1):
+                while n % i == 0:
+                    print(i, end=" ")
+                    n = n // i
+            print()
+        else:
+            print("Enter a number greater than 1.")
+
+    elif ch == 2:
+        n = int(input("Enter a number: "))
+        temp = n
+        rev = 0
+        total = 0
+
+        while temp > 0:
+            digit = temp % 10
+            rev = rev * 10 + digit
+            total += digit ** len(str(n))
+            temp //= 10
+
+        if total == n:
+            print("Armstrong Number")
+        else:
+            print("Not Armstrong")
+
+        if rev == n:
+            print("Palindrome Number")
+        else:
+            print("Not Palindrome")
+
+    elif ch == 3:
+        a = int(input("Enter first number: "))
+        b = int(input("Enter second number: "))
+
+        x, y = a, b
+
+        while b != 0:
+            a, b = b, a % b
+
+        gcd = abs(a)
+        lcm = abs(x * y) // gcd if gcd != 0 else 0
+
+        print("GCD =", gcd)
+        print("LCM =", lcm)
+
+    elif ch == 4:
+        rows = int(input("Enter number of rows: "))
+
+        for i in range(1, rows + 1):
+            for j in range(1, i + 1):
+                print(j, end=" ")
+            print()
+
+    elif ch == 5:
+        pass
+
+    elif ch == 6:
+        print("Program Ended!")
+        break
+
+    else:
+        print("Invalid choice! Try again.")
+        continue
