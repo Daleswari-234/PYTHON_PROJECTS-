@@ -1,0 +1,141 @@
+class BankAccount:
+
+    total_accounts = 0
+    interest_rate = 5
+
+    def __init__(self, number, name, balance):
+        self.account_number = number
+        self.name = name
+        self.__balance = balance
+        self.history = []
+
+        BankAccount.total_accounts += 1
+
+    @staticmethod
+    def validate(number):
+        return len(str(number)) == 10 and str(number).isdigit()
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+            self.history.append("Deposited: " + str(amount))
+            print("Deposit Successful!")
+        else:
+            print("Invalid amount!")
+
+    def withdraw(self, amount):
+        if 0 < amount <= self.__balance:
+            self.__balance -= amount
+            self.history.append("Withdrawn: " + str(amount))
+            print("Withdrawal Successful!")
+        else:
+            print("Insufficient Balance!")
+
+    def show_balance(self):
+        print("Balance:", self.__balance)
+
+    def transfer(self, other, amount):
+        if 0 < amount <= self.__balance:
+            self.__balance -= amount
+            other.__balance += amount
+
+            self.history.append("Transfer: " + str(amount))
+            other.history.append("Received: " + str(amount))
+
+            print("Transfer Successful!")
+        else:
+            print("Transfer Failed!")
+
+    @classmethod
+    def update_interest(cls, rate):
+        cls.interest_rate = rate
+
+
+accounts = {}
+
+while True:
+    print("\n--- BANK MANAGEMENT SYSTEM ---")
+    print("1. Create Account")
+    print("2. Deposit")
+    print("3. Withdraw")
+    print("4. Check Balance")
+    print("5. Transfer")
+    print("6. Transaction History")
+    print("7. Update Interest")
+    print("8. Total Accounts")
+    print("9. Exit")
+
+    ch = int(input("Enter choice: "))
+
+    if ch == 1:
+        number = input("Enter 10-digit account number: ")
+
+        if BankAccount.validate(number) and number not in accounts:
+            name = input("Enter name: ")
+            balance = float(input("Enter opening balance: "))
+
+            if balance >= 0:
+                accounts[number] = BankAccount(number, name, balance)
+                print("Account Created!")
+            else:
+                print("Invalid balance!")
+        else:
+            print("Invalid or duplicate account number!")
+
+    elif ch == 2:
+        number = input("Account number: ")
+        if number in accounts:
+            amount = float(input("Enter amount: "))
+            accounts[number].deposit(amount)
+        else:
+            print("Account not found!")
+
+    elif ch == 3:
+        number = input("Account number: ")
+        if number in accounts:
+            amount = float(input("Enter amount: "))
+            accounts[number].withdraw(amount)
+        else:
+            print("Account not found!")
+
+    elif ch == 4:
+        number = input("Account number: ")
+        if number in accounts:
+            accounts[number].show_balance()
+        else:
+            print("Account not found!")
+
+    elif ch == 5:
+        sender = input("Sender account: ")
+        receiver = input("Receiver account: ")
+
+        if sender in accounts and receiver in accounts:
+            amount = float(input("Enter amount: "))
+            accounts[sender].transfer(accounts[receiver], amount)
+        else:
+            print("Account not found!")
+
+    elif ch == 6:
+        number = input("Account number: ")
+        if number in accounts:
+            print(accounts[number].history)
+        else:
+            print("Account not found!")
+
+    elif ch == 7:
+        rate = float(input("Enter new interest rate: "))
+        if rate >= 0:
+            BankAccount.update_interest(rate)
+            print("Interest Rate Updated!")
+        else:
+            print("Invalid rate!")
+
+    elif ch == 8:
+        print("Total Accounts:", BankAccount.total_accounts)
+
+    elif ch == 9:
+        print("Thank you for using our bank!")
+        break
+
+    else:
+        print("Invalid choice!")
